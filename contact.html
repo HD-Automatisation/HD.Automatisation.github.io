@@ -1,19 +1,18 @@
-3️⃣ html/contact.html (formulaire contact)
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HD-Automatisation — Contact</title>
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header style="background:#2c3e50;color:white;padding:1rem 0;">
         <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;">
             <h1 style="margin:0;font-size:1.8rem;">HD-Automatisation</h1>
             <nav style="margin-left:auto;">
-                <a href="../html/index.html" style="color:white;text-decoration:none;margin-right:1.5rem;">Accueil</a>
-                <a href="../html/prestations.html" style="color:white;text-decoration:none;margin-right:1.5rem;">Prestations</a>
+                <a href="index.html" style="color:white;text-decoration:none;margin-right:1.5rem;">Accueil</a>
+                <a href="prestations.html" style="color:white;text-decoration:none;margin-right:1.5rem;">Prestations</a>
             </nav>
         </div>
     </header>
@@ -32,14 +31,15 @@
                     <option value="">Sujet de votre demande</option>
                     <option value="audit">Audit IA — Proposition gain temps & sécurisation</option>
                     <option value="formation">Formation Canva + Word (13h)</option>
-                    <option value="devis">Devis N°101 — ESPACE EMPLOI FORMATION</option>
+                    <option value="devis">Demande de devis</option>
                     <option value="autre">Autre demande</option>
                 </select>
 
                 <textarea name="message" rows="5" placeholder="Votre message..." required style="padding:0.8rem;border:1px solid #bdc3c7;border-radius:5px;"></textarea>
 
-                <button type="submit" style="background:#2c3e50;color:white;padding:1rem;border:none;border-radius:5px;font-weight:bold;cursor:pointer;">Envoyer</button>
+                <button type="submit" style="background:#2c3e50;color:white;padding:1rem;border:none;border-radius:5px;font-weight:bold;cursor:pointer;">Préparer le mail</button>
             </form>
+            <p>Ce bouton prépare un message dans votre application de messagerie. Vous pourrez ensuite vérifier et envoyer le mail.</p>
 
             <div style="margin-top:3rem;text-align:center;color:#7f8c8d;">
                 <p><strong>Email :</strong> herve@hd-automatisation.fr</p>
@@ -55,6 +55,6 @@
         <p>SIRET : 392 171 609 00051</p>
     </footer>
 
-    <script src="../js/script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

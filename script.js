@@ -1,14 +1,18 @@
-7️⃣ js/script.js
-
 document.addEventListener('DOMContentLoaded', () => {
-    const forms = document.querySelectorAll('#contact-form');
-    forms.forEach(form => {
-        form.addEventListener('submit', e => {
-            e.preventDefault();
-            const btn = form.querySelector('button[type="submit"]');
-            btn.textContent = 'Envoyé !';
-            btn.style.backgroundColor = '#27ae60';
-            setTimeout(() => location.reload(), 3000);
-        });
+    const form = document.querySelector('#contact-form');
+    if (!form) return;
+
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const subject = form.elements.sujet.selectedOptions[0].textContent;
+        const body = [
+            'Nom : ' + data.get('nom'),
+            'Email : ' + data.get('email'),
+            '',
+            data.get('message')
+        ].join('\n');
+        window.location.href = 'mailto:herve@hd-automatisation.fr?subject='
+            + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
 });

@@ -10,13 +10,15 @@
   if (!controls || !pause || !replay || !progress) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   let state = 'idle';
+  let remaining = 0;
   function stop() {
     demo.classList.remove('hd-animate', 'hd-paused');
     state = 'idle';
+    remaining = 0;
     pause.disabled = true;
     pause.textContent = 'Pause';
   }
-  function play() {
+  function playCycle() {
     if (reduce.matches) return;
     demo.classList.remove('hd-animate', 'hd-paused');
     // La lecture de la géométrie redémarre la chronologie CSS.
@@ -25,6 +27,12 @@
     state = 'playing';
     pause.disabled = false;
     pause.textContent = 'Pause';
+  }
+  // Deux cycles automatiques au chargement ; un cycle sur demande.
+  function start(cycles) {
+    if (reduce.matches) return;
+    remaining = cycles;
+    playCycle();
   }
   pause.addEventListener('click', () => {
     if (state === 'playing') {
@@ -37,9 +45,14 @@
       pause.textContent = 'Pause';
     }
   });
-  replay.addEventListener('click', play);
+  replay.addEventListener('click', () => start(1));
   progress.addEventListener('animationend', (event) => {
-    if (event.animationName !== 'hd-progress') return;
+    if (event.animationName !== 'hd-progress' || state !== 'playing') return;
+    remaining -= 1;
+    if (remaining > 0) {
+      playCycle();
+      return;
+    }
     state = 'finished';
     demo.classList.remove('hd-paused');
     pause.disabled = true;
@@ -51,7 +64,7 @@
       controls.hidden = true;
     } else {
       controls.hidden = false;
-      play();
+      start(2);
     }
   }
   if (typeof reduce.addEventListener === 'function') reduce.addEventListener('change', syncMotion);
